@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "channel-gateway"
+version = "0.1.0"
+description = "渠道网关服务 - 统一接收/下发消息、身份映射、预处理"
+authors = ["ServAidAI Team"]
+readme = "README.md"
+packages = [{include = "channel_gateway", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.104.0"
+uvicorn = {extras = ["standard"], version = "^0.24.0"}
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+httpx = "^0.25.0"
+asyncpg = "^0.29.0"
+python-dotenv = "^1.0.0"
+common-utils = {path = "../../libs/common-utils", develop = true}
+data-models = {path = "../../libs/data-models", develop = true}
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-asyncio = "^0.21.0"
+httpx = "^0.25.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

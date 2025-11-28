@@ -1,0 +1,68 @@
+{
+  "rules": [
+    {
+      "name": "高优先级故障",
+      "priority": 1,
+      "conditions": [
+        {
+          "field": "intent",
+          "operator": "eq",
+          "value": "故障报告"
+        },
+        {
+          "field": "sentiment",
+          "operator": "in",
+          "value": ["frustrated", "angry"]
+        }
+      ],
+      "target_queue": "urgent_queue",
+      "route_priority": "high"
+    },
+    {
+      "name": "VIP 客户",
+      "priority": 2,
+      "conditions": [
+        {
+          "field": "customer_level",
+          "operator": "eq",
+          "value": "VIP"
+        }
+      ],
+      "target_queue": "vip_queue",
+      "route_priority": "high"
+    },
+    {
+      "name": "英文支持",
+      "priority": 3,
+      "conditions": [
+        {
+          "field": "language",
+          "operator": "eq",
+          "value": "en"
+        }
+      ],
+      "target_queue": "english_queue",
+      "route_priority": "medium"
+    },
+    {
+      "name": "投诉处理",
+      "priority": 4,
+      "conditions": [
+        {
+          "field": "intent",
+          "operator": "eq",
+          "value": "投诉"
+        }
+      ],
+      "target_queue": "complaint_queue",
+      "route_priority": "high"
+    },
+    {
+      "name": "默认队列",
+      "priority": 999,
+      "conditions": [],
+      "target_queue": "default_queue",
+      "route_priority": "medium"
+    }
+  ]
+}

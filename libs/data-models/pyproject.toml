@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "data-models"
+version = "0.1.0"
+description = "数据模型库 - 共享数据模型和 Schema"
+authors = ["ServAidAI Team"]
+readme = "README.md"
+packages = [{include = "data_models", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pydantic = "^2.5.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

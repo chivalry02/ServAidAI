@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  nlu-service:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DEEPSEEK_MODEL_ENDPOINT=http://deepseek-service:8000
+      - POSTGRESQL_HOST=postgresql
+      - POSTGRESQL_PORT=5432
+    depends_on:
+      - postgresql
+      # - deepseek-service # Uncomment if deepseek service is containerized
+
+  postgresql:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=postgres

@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "common-utils"
+version = "0.1.0"
+description = "通用工具库 - 共享工具函数"
+authors = ["ServAidAI Team"]
+readme = "README.md"
+packages = [{include = "common_utils", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+structlog = "^23.2.0"
+asyncpg = "^0.29.0"
+python-dotenv = "^1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
